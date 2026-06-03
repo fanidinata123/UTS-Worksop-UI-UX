@@ -105,7 +105,27 @@
       </div>
       @endforelse
     </div>
-    <div class="pagination">{{ $books->withQueryString()->links() }}</div>
+    @if($books->hasPages())
+    <div class="pagination" style="margin-top:32px;">
+      @if($books->onFirstPage())
+        <span style="padding:7px 14px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-muted); font-size:0.82rem; opacity:0.5; cursor:not-allowed;">&larr; Prev</span>
+      @else
+        <a href="{{ $books->withQueryString()->previousPageUrl() }}" style="padding:7px 14px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-soft); font-size:0.82rem; background:white;">&larr; Prev</a>
+      @endif
+      @foreach($books->withQueryString()->getUrlRange(1, $books->lastPage()) as $page => $url)
+        @if($page == $books->currentPage())
+          <span style="padding:7px 14px; border-radius:20px; background:var(--rose-deep); color:white; font-size:0.82rem; font-weight:600; min-width:36px; text-align:center;">{{ $page }}</span>
+        @else
+          <a href="{{ $url }}" style="padding:7px 14px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-soft); font-size:0.82rem; background:white; min-width:36px; text-align:center;">{{ $page }}</a>
+        @endif
+      @endforeach
+      @if($books->hasMorePages())
+        <a href="{{ $books->withQueryString()->nextPageUrl() }}" style="padding:7px 14px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-soft); font-size:0.82rem; background:white;">Next &rarr;</a>
+      @else
+        <span style="padding:7px 14px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-muted); font-size:0.82rem; opacity:0.5; cursor:not-allowed;">Next &rarr;</span>
+      @endif
+    </div>
+    @endif
   </div>
 </div>
 @endsection

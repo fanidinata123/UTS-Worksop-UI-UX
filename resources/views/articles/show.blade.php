@@ -13,8 +13,9 @@
 
 <div style="display:grid; grid-template-columns:1fr 290px; gap:36px; padding:36px 5%;">
   <div>
-    <div style="height:320px; background:{{ $article->cover_color }}; border-radius:var(--radius-lg); display:flex; align-items:center; justify-content:center; font-size:3.5rem; color:rgba(255,255,255,0.7); margin-bottom:28px;">
-      <i class="ti ti-book-2"></i>
+    <div style="height:320px; background:{{ $article->cover_color }}; border-radius:var(--radius-lg); overflow:hidden; position:relative; margin-bottom:28px;">
+      <img src="{{ $article->cover_image_url }}" alt="{{ $article->title }}"
+           style="width:100%; height:100%; object-fit:cover; display:block;">
     </div>
     <span class="badge badge-sky" style="margin-bottom:12px;">{{ $article->category }}</span>
     <h1 style="font-size:1.8rem; margin-bottom:12px; line-height:1.3;">{{ $article->title }}</h1>
@@ -33,7 +34,9 @@
       <h4 style="font-size:0.875rem; margin-bottom:14px;">Artikel Lainnya</h4>
       @foreach($related as $r)
       <a href="{{ route('articles.show', $r) }}" style="display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--linen); text-decoration:none;">
-        <div style="width:46px; height:46px; border-radius:8px; background:{{ $r->cover_color }}; flex-shrink:0;"></div>
+        <div style="width:46px; height:46px; border-radius:8px; background:{{ $r->cover_color }}; flex-shrink:0; overflow:hidden; position:relative;">
+              <img src="{{ $r->cover_image_url }}" alt="{{ $r->title }}" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+            </div>
         <div>
           <p style="font-size:0.8rem; font-weight:500; color:var(--ink); line-height:1.4; margin-bottom:2px;">{{ Str::limit($r->title, 45) }}</p>
           <p style="font-size:0.72rem; color:var(--ink-muted);">{{ $r->created_at->format('d M Y') }}</p>

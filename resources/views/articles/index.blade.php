@@ -20,8 +20,9 @@
     @php $featured = $articles->first(); @endphp
     <div onclick="window.location='{{ route('articles.show', $featured) }}'"
          style="display:grid; grid-template-columns:1fr 1fr; gap:32px; background:white; border-radius:var(--radius-lg); border:1px solid var(--rose-light); overflow:hidden; cursor:pointer; margin-bottom:32px;">
-      <div style="height:260px; background:{{ $featured->cover_color }}; display:flex; align-items:center; justify-content:center; font-size:3rem; color:rgba(255,255,255,0.7);">
-        <i class="ti ti-book-2"></i>
+      <div style="height:260px; background:{{ $featured->cover_color }}; position:relative; overflow:hidden;">
+        <img src="{{ $featured->cover_image_url }}" alt="{{ $featured->title }}"
+             style="width:100%; height:100%; object-fit:cover; display:block;">
       </div>
       <div style="padding:28px; display:flex; flex-direction:column; justify-content:center;">
         <span class="badge badge-rose" style="margin-bottom:10px; width:fit-content;">★ Artikel Pilihan</span>
@@ -34,7 +35,14 @@
     <div class="articles-grid">
       @foreach($articles->skip(1) as $article)
       <a href="{{ route('articles.show', $article) }}" class="card" style="text-decoration:none;">
-        <div style="height:170px; background:{{ $article->cover_color }}; display:flex; align-items:center; justify-content:center; font-size:2rem; color:rgba(255,255,255,0.7);"><i class="ti ti-book-2"></i></div>
+        <div style="height:170px; background:{{ $article->cover_color }}; position:relative; overflow:hidden;">
+          <img src="{{ $article->cover_image_url }}" alt="{{ $article->title }}"
+               style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0;"
+               onerror="this.style.display='none'">
+          <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:2rem; color:rgba(255,255,255,0.2);">
+            <i class="ti ti-book-2"></i>
+          </div>
+        </div>
         <div style="padding:18px;">
           <span class="badge badge-sky" style="margin-bottom:10px;">{{ $article->category }}</span>
           <h3 style="font-size:1rem; margin-bottom:8px; line-height:1.4; color:var(--ink);">{{ $article->title }}</h3>
@@ -48,7 +56,14 @@
     <div class="articles-grid">
       @forelse($articles as $article)
       <a href="{{ route('articles.show', $article) }}" class="card" style="text-decoration:none;">
-        <div style="height:170px; background:{{ $article->cover_color }}; display:flex; align-items:center; justify-content:center; font-size:2rem; color:rgba(255,255,255,0.7);"><i class="ti ti-book-2"></i></div>
+        <div style="height:170px; background:{{ $article->cover_color }}; position:relative; overflow:hidden;">
+          <img src="{{ $article->cover_image_url }}" alt="{{ $article->title }}"
+               style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0;"
+               onerror="this.style.display='none'">
+          <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:2rem; color:rgba(255,255,255,0.2);">
+            <i class="ti ti-book-2"></i>
+          </div>
+        </div>
         <div style="padding:18px;">
           <span class="badge badge-sky" style="margin-bottom:10px;">{{ $article->category }}</span>
           <h3 style="font-size:1rem; margin-bottom:8px; line-height:1.4; color:var(--ink);">{{ $article->title }}</h3>

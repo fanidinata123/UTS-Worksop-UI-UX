@@ -102,7 +102,11 @@
   <div class="articles-grid">
     @foreach($latestArticles as $article)
     <a href="{{ route('articles.show', $article) }}" class="card" style="text-decoration:none;">
-      <div style="height:170px;background:{{ $article->cover_color }};display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,0.7);"><i class="ti ti-book-2"></i></div>
+      <div style="height:170px;background:{{ $article->cover_color }};position:relative;overflow:hidden;">
+        <img src="{{ $article->cover_image_url }}" alt="{{ $article->title }}"
+             style="width:100%;height:100%;object-fit:cover;display:block;"
+             onerror="this.style.display='none'">
+      </div>
       <div style="padding:18px;">
         <span class="badge badge-sky" style="margin-bottom:10px;">{{ $article->category }}</span>
         <h3 style="font-size:1rem;margin-bottom:8px;line-height:1.4;color:var(--ink);">{{ $article->title }}</h3>
