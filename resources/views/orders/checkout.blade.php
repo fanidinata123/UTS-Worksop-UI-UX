@@ -129,7 +129,7 @@
         </div>
       </div>
       <button type="button" id="pay-btn" class="btn btn-primary btn-full" style="margin-top:4px;" onclick="doPay()">
-        <i class="ti ti-credit-card"></i> Bayar via Midtrans
+        <i class="ti ti-credit-card"></i> Pembayaran
       </button>
       <p style="font-size:0.72rem; color:var(--ink-muted); text-align:center; margin-top:10px;"><i class="ti ti-lock"></i> Transaksi aman &amp; terenkripsi</p>
     </div>

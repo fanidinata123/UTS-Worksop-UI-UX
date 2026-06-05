@@ -30,7 +30,18 @@
     <tbody>
       @forelse($books as $book)
       <tr>
-        <td><div style="width:34px; height:44px; border-radius:4px; background:{{ $book->cover_color }}; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.8);"><i class="ti ti-book"></i></div></td>
+        <td>
+          <div style="width:34px; height:44px; border-radius:4px; background:{{ $book->cover_color }}; overflow:hidden; position:relative; flex-shrink:0;">
+            @if($book->cover_image)
+              <img src="{{ $book->cover_image_url }}" alt="{{ $book->title }}"
+                   style="width:100%; height:100%; object-fit:cover; display:block;">
+            @else
+              <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.8);">
+                <i class="ti ti-book"></i>
+              </div>
+            @endif
+          </div>
+        </td>
         <td style="font-weight:500; color:var(--ink); max-width:180px;">{{ $book->title }}</td>
         <td style="color:var(--ink-muted);">{{ $book->author }}</td>
         <td><span class="badge badge-sky">{{ $book->genre }}</span></td>
@@ -53,5 +64,37 @@
     </tbody>
   </table>
 </div>
-<div class="pagination">{{ $books->withQueryString()->links() }}</div>
+
+{{-- Custom pagination --}}
+@if($books->hasPages())
+<div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px; flex-wrap:wrap; gap:10px;">
+  <p style="font-size:0.78rem; color:var(--ink-muted);">
+    Menampilkan {{ $books->firstItem() }}–{{ $books->lastItem() }} dari {{ $books->total() }} buku
+  </p>
+  <div style="display:flex; gap:6px; align-items:center;">
+    @if($books->onFirstPage())
+      <span style="padding:6px 12px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-muted); font-size:0.78rem; opacity:0.5; cursor:not-allowed;">← Prev</span>
+    @else
+      <a href="{{ $books->withQueryString()->previousPageUrl() }}"
+         style="padding:6px 12px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-soft); font-size:0.78rem; background:white; text-decoration:none;">← Prev</a>
+    @endif
+
+    @foreach($books->withQueryString()->getUrlRange(1, $books->lastPage()) as $page => $url)
+      @if($page == $books->currentPage())
+        <span style="padding:6px 12px; border-radius:20px; background:var(--rose-deep); color:white; font-size:0.78rem; font-weight:600; min-width:32px; text-align:center;">{{ $page }}</span>
+      @else
+        <a href="{{ $url }}"
+           style="padding:6px 12px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-soft); font-size:0.78rem; background:white; min-width:32px; text-align:center; text-decoration:none;">{{ $page }}</a>
+      @endif
+    @endforeach
+
+    @if($books->hasMorePages())
+      <a href="{{ $books->withQueryString()->nextPageUrl() }}"
+         style="padding:6px 12px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-soft); font-size:0.78rem; background:white; text-decoration:none;">Next →</a>
+    @else
+      <span style="padding:6px 12px; border-radius:20px; border:1.5px solid var(--rose-light); color:var(--ink-muted); font-size:0.78rem; opacity:0.5; cursor:not-allowed;">Next →</span>
+    @endif
+  </div>
+</div>
+@endif
 @endsection

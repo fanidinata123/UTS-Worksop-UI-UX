@@ -29,9 +29,8 @@ Route::get('/katalog/{book}',    [BookController::class,    'show'])->name('book
 Route::get('/artikel',           [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/artikel/{article}', [ArticleController::class, 'show'])->name('articles.show');
 
-// Midtrans Webhook — exempt from CSRF (Laravel 11 compatible)
-Route::post('/midtrans/notification', [SnapController::class, 'notification'])
-     ->name('midtrans.notification');
+// Midtrans Webhook
+Route::post('/midtrans/notification', [SnapController::class, 'notification'])->name('midtrans.notification');
 
 // ── USER (login required) ────────────────────────────
 Route::middleware(['auth'])->group(function () {
@@ -44,7 +43,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/pembayaran/token',          [SnapController::class,  'getToken'])->name('order.snap-token');
     Route::post('/pembayaran/update-status',  [SnapController::class,  'updateStatus'])->name('order.update-status');
     Route::get('/history',                    [OrderController::class, 'history'])->name('order.history');
-    Route::patch('/history/{order}/cancel',   [OrderController::class, 'cancel'])->name('order.cancel'); // ← BARU
+    Route::patch('/history/{order}/cancel',   [OrderController::class, 'cancel'])->name('order.cancel');
+
+    // Ulasan buku
+    Route::post('/katalog/{book}/ulasan', [BookController::class, 'review'])->name('books.review');
 });
 
 // ── ADMIN ─────────────────────────────────────────────
@@ -52,6 +54,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/',                   [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('books',    AdminBookController::class);
     Route::resource('articles', AdminArticleController::class);
-    Route::resource('users',    AdminUserController::class)->only(['index', 'show', 'destroy']);
+    Route::resource('users', AdminUserController::class)->except(['show']);
     Route::resource('orders',   AdminOrderController::class)->only(['index', 'show', 'update']);
 });

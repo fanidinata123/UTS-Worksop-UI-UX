@@ -38,7 +38,17 @@
     @foreach($topBooks as $i => $book)
     <div style="display:flex; align-items:center; gap:12px; padding:9px 0; {{ !$loop->last ? 'border-bottom:1px solid var(--linen);' : '' }}">
       <span style="font-size:0.72rem; font-weight:600; color:var(--rose-deep); width:16px;">{{ $i+1 }}</span>
-      <div style="width:32px; height:42px; border-radius:4px; background:{{ $book->cover_color }}; flex-shrink:0;"></div>
+      {{-- Cover dengan gambar kalau ada --}}
+      <div style="width:32px; height:42px; border-radius:4px; background:{{ $book->cover_color }}; flex-shrink:0; overflow:hidden; position:relative;">
+        @if($book->cover_image)
+          <img src="{{ $book->cover_image_url }}" alt="{{ $book->title }}"
+               style="width:100%; height:100%; object-fit:cover; display:block;">
+        @else
+          <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.7); font-size:0.7rem;">
+            <i class="ti ti-book"></i>
+          </div>
+        @endif
+      </div>
       <div style="flex:1; min-width:0;">
         <p style="font-size:0.82rem; font-weight:500; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $book->title }}</p>
         <p style="font-size:0.72rem; color:var(--ink-muted);">{{ number_format($book->sold,0,',','.') }} terjual</p>

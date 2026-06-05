@@ -64,9 +64,15 @@
   <div class="books-grid">
     @foreach($featuredBooks as $book)
     <a href="{{ route('books.show', $book) }}" class="card book-card">
-      <div class="book-cover-placeholder" style="background:{{ $book->cover_color }};">
-        <i class="ti ti-book" style="font-size:1.8rem;opacity:0.7;"></i>
-        <span>{{ Str::limit($book->title, 25) }}</span>
+      {{-- Cover dengan gambar real --}}
+      <div class="book-cover-placeholder" style="background:{{ $book->cover_color }}; padding:0; overflow:hidden; position:relative;">
+        <img src="{{ $book->cover_image_url }}" alt="{{ $book->title }}"
+             style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; display:block;"
+             onerror="this.style.display='none'">
+        <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; gap:8px;">
+          <i class="ti ti-book" style="font-size:1.8rem;opacity:0.4;"></i>
+          <span>{{ Str::limit($book->title, 25) }}</span>
+        </div>
       </div>
       <div class="book-info">
         <p class="book-genre">{{ $book->genre }}</p>
